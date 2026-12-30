@@ -125,6 +125,19 @@ ul, ol { list-style: none; }
 .step h3 { font-size: 1.1rem; margin-bottom: 8px; }
 .step p { color: var(--muted); font-size: .92rem; }
 
+/* Seção clara em mármore branco (mesmo mármore dos posts do Instagram) */
+.section--marble {
+  --gold: #7d5518;   /* dourado mais escuro, para dar leitura no branco */
+  --text: #16130e;
+  --muted: #4a443b;
+  color: var(--text);
+  background: linear-gradient(rgba(250,247,241,.62), rgba(250,247,241,.62)), url("assets/marmore-branco.jpg") center / cover no-repeat, #f3efe8;
+  border-block: 2px solid #d4a24c;
+}
+.section--marble .step { border-top-color: rgba(125,85,24,.55); }
+.section--marble .step__num { background: linear-gradient(135deg, #a8741f 0%, #7d5518 60%, #5e3f10 100%); -webkit-background-clip: text; background-clip: text; }
+.section--marble .step p { font-weight: 500; }
+
 /* FAQ */
 .faq { display: grid; gap: 12px; }
 .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 24px; transition: border-color .2s; }
