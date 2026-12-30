@@ -92,7 +92,7 @@ ul, ol { list-style: none; }
    ::before = a foto, presa na tela (fixed). O clip-path funciona como uma janela: a foto só aparece dentro da seção.
    ::after  = véu escuro que rola junto. Aumentar .58 escurece, diminuir clareia. */
 #planos { position: relative; clip-path: inset(0); }
-#planos::before { content: ""; position: fixed; inset: 0; z-index: -2; background: url("assets/marmore-preto-desfocado.jpg") center / cover no-repeat; }
+#planos::before { content: ""; position: fixed; inset: 0; z-index: -2; background: url("assets/marmore-preto.jpg") center / cover no-repeat; }
 #planos::after { content: ""; position: absolute; inset: -4px 0; z-index: -1; background: linear-gradient(180deg, var(--black) 6px, rgba(11,11,11,.58) 220px, rgba(11,11,11,.58) calc(100% - 220px), var(--black) calc(100% - 6px)); }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
 .plan { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; transition: opacity .3s, filter .3s; }
