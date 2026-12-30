@@ -136,12 +136,23 @@ ul, ol { list-style: none; }
 .faq details p { color: var(--muted); padding-bottom: 22px; font-size: .95rem; }
 
 /* CTA */
-.cta { padding: 110px 0 440px; text-align: center; }
+.cta { padding: 110px 0 340px; text-align: center; }
 .cta__inner { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.final { background: linear-gradient(180deg, rgba(11,11,11,.95) 0%, rgba(11,11,11,.35) 50%, rgba(11,11,11,.75) 100%), url("assets/hero-ending.jpg") center bottom / cover no-repeat, var(--black); }
+.final { background: linear-gradient(180deg, rgba(11,11,11,.95) 0%, rgba(11,11,11,.35) 50%, rgba(11,11,11,.75) 100%), url("assets/hero-ending.jpg") center bottom calc(var(--desce, 0px) * -1) / cover no-repeat, var(--black); }
 .final .footer { border-top: 1px solid rgba(212,162,76,.2); }
 .cta__title { font-family: var(--serif); font-weight: 500; font-size: clamp(1.7rem, 3.6vw, 2.6rem); max-width: 720px; line-height: 1.25; }
 .cta p { color: var(--muted); max-width: 520px; margin-bottom: 10px; }
+
+/* Computador: o espaço da pedra acompanha a largura da tela, para o botão não encostar nela.
+   --folga = espaço reservado para a pedra | --desce = quanto a foto desce em telas baixas (notebook) */
+@media (min-width: 901px) {
+  .final {
+    --folga: max(319px, calc(29.8vw - 51px));
+    --desce: clamp(0px, calc(var(--folga) + 453px - 100vh), 170px);
+    background-size: cover, max(100%, 1240px) auto;
+  }
+  .cta { padding-bottom: calc(var(--folga) - var(--desce)); }
+}
 
 /* Rodapé */
 /* 29px embaixo alinha o rodapé com o centro do botão flutuante do WhatsApp */
@@ -157,7 +168,6 @@ ul, ol { list-style: none; }
   .footer__insta { justify-self: center; }
   .footer__copy { order: 3; }
   .footer { padding: 40px 0 100px; }
-  .cta { padding-bottom: 340px; }
 }
 /* Telas médias: o Instagram não fica atrás do botão do WhatsApp */
 @media (min-width: 901px) and (max-width: 1360px) {
