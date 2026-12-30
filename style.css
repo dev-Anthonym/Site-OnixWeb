@@ -93,7 +93,7 @@ ul, ol { list-style: none; }
    ::after  = véu escuro que rola junto. Aumentar .58 escurece, diminuir clareia. */
 #planos { position: relative; clip-path: inset(0); }
 #planos::before { content: ""; position: fixed; inset: 0; z-index: -2; background: url("assets/marmore-preto-desfocado.jpg") center / cover no-repeat; }
-#planos::after { content: ""; position: absolute; inset: -1px 0; z-index: -1; background: linear-gradient(180deg, var(--black) 0%, rgba(11,11,11,.58) 220px, rgba(11,11,11,.58) calc(100% - 220px), var(--black) 100%); }
+#planos::after { content: ""; position: absolute; inset: -4px 0; z-index: -1; background: linear-gradient(180deg, var(--black) 6px, rgba(11,11,11,.58) 220px, rgba(11,11,11,.58) calc(100% - 220px), var(--black) calc(100% - 6px)); }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
 .plan { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; transition: opacity .3s, filter .3s; }
 .plan--featured { background: linear-gradient(180deg, #1f1a10, #151515 40%); border: 1px solid transparent; background-clip: padding-box; box-shadow: 0 0 0 1px rgba(212,162,76,.6), 0 20px 60px rgba(212,162,76,.12); }
