@@ -88,8 +88,12 @@ ul, ol { list-style: none; }
 .switch__btn.is-active { background: var(--text); color: var(--black); }
 .switch__badge { font-size: .68rem; padding: 3px 8px; border-radius: 999px; background: var(--gold-grad); color: #1a1205; }
 
-/* Fundo dos planos: mármore preto desfocado, com véu escuro que se funde às seções vizinhas */
-#planos { background: linear-gradient(180deg, var(--black-2) 0%, rgba(14,14,14,.5) 16%, rgba(14,14,14,.5) 84%, var(--black-2) 100%), url("assets/marmore-preto-desfocado.jpg") center / cover no-repeat, var(--black-2); }
+/* Fundo dos planos: o mármore fica parado e o conteúdo passa por cima.
+   ::before = a foto, presa na tela (fixed). O clip-path funciona como uma janela: a foto só aparece dentro da seção.
+   ::after  = véu escuro que rola junto. Aumentar .58 escurece, diminuir clareia. */
+#planos { position: relative; clip-path: inset(0); }
+#planos::before { content: ""; position: fixed; inset: 0; z-index: -2; background: url("assets/marmore-preto-desfocado.jpg") center / cover no-repeat; }
+#planos::after { content: ""; position: absolute; inset: -1px 0; z-index: -1; background: linear-gradient(180deg, var(--black) 0%, rgba(11,11,11,.58) 220px, rgba(11,11,11,.58) calc(100% - 220px), var(--black) 100%); }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
 .plan { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; transition: opacity .3s, filter .3s; }
 .plan--featured { background: linear-gradient(180deg, #1f1a10, #151515 40%); border: 1px solid transparent; background-clip: padding-box; box-shadow: 0 0 0 1px rgba(212,162,76,.6), 0 20px 60px rgba(212,162,76,.12); }
