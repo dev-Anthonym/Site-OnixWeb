@@ -245,3 +245,11 @@ ul, ol { list-style: none; }
 .band--3 .band__lead { margin-top: 12px; font-size: clamp(.95rem, 1.3vw, 1.05rem); }
 .band--3 .band__actions { margin-top: 20px; }
 .film.is-static .band--3 .band__title { font-size: clamp(2rem, 8vw, 3rem); }
+
+/* Telas baixas (notebooks): texto final mais compacto para não encostar na pedra */
+@media (max-height: 820px) and (min-width: 821px) {
+  .film:not(.is-static) .band--3 { top: calc(72px + 1vh); }
+  .film:not(.is-static) .band--3 .band__title { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+  .film:not(.is-static) .band--3 .band__lead { margin-top: 8px; }
+  .film:not(.is-static) .band--3 .band__actions { margin-top: 14px; }
+}
