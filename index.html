@@ -7,7 +7,7 @@
   <meta name="description" content="Sites sob medida para estéticas automotivas, clínicas e estúdios. Design exclusivo, pronto em até 15 dias e feito para trazer clientes pelo WhatsApp.">
   <meta property="og:title" content="Ônix Web Studio">
   <meta property="og:description" content="Não fazemos sites. Lapidamos a sua presença digital.">
-  <meta property="og:image" content="perfil-instagram.png">
+  <meta property="og:image" content="assets/hero-ending.jpg">
   <meta name="theme-color" content="#0B0B0B">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,23 +41,48 @@
   </header>
 
   <main>
-    <!-- ===== Topo / Hero ===== -->
-    <section class="hero">
-      <div class="container hero__inner">
-        <p class="eyebrow">Sites premium para negócios locais</p>
-        <h1 class="hero__title">Não fazemos sites.<br><span class="gold-text">Lapidamos</span> a sua presença digital.</h1>
-        <p class="hero__lead">Para empresas que entregam um serviço de alto padrão e precisam de um site à altura. Uma vitrine digital que valoriza o seu trabalho e atrai os clientes certos.</p>
-        <div class="hero__actions">
-          <a href="#planos" class="btn btn--gold">Ver planos</a>
-          <a href="#" class="btn btn--outline js-whatsapp" data-msg="Olá! Quero conversar sobre um site para o meu negócio.">Falar no WhatsApp</a>
+    <!-- ===== Topo / Hero com vídeo no scroll =====
+         A pedra bruta vira pedra lapidada conforme a pessoa rola a página.
+         No celular aparece só a imagem final (mais leve e rápido). -->
+    <section class="film" id="film">
+      <div class="film__stage" id="stage">
+        <div class="film__poster" id="poster"></div>
+        <video class="film__video" id="heroVideo" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <div class="film__scrim"></div>
+
+        <!-- Legenda 1: abre o site -->
+        <div class="band band--1" data-band="0,0.34">
+          <p class="eyebrow">Sites premium para negócios locais</p>
+          <h1 class="band__title">Não fazemos sites.</h1>
+          <p class="band__hint">Role para ver a lapidação</p>
         </div>
-        <ul class="trust">
-          <li><span class="diamond"></span>Pronto em até 15 dias</li>
-          <li><span class="diamond"></span>Design exclusivo</li>
-          <li><span class="diamond"></span>Perfeito no celular</li>
-        </ul>
+
+        <!-- Legenda 2: durante a lapidação -->
+        <div class="band band--2" data-band="0.38,0.68">
+          <p class="band__title band__title--sm">Pegamos o melhor do seu negócio<br>e <span class="gold-text">lapidamos, faceta por faceta.</span></p>
+        </div>
+
+        <!-- Legenda 3: pedra pronta + chamada -->
+        <div class="band band--3" data-band="0.74,1">
+          <h2 class="band__title"><span class="gold-text">Lapidamos</span> a sua presença digital.</h2>
+          <p class="band__lead">Um site à altura do serviço que você entrega, feito para valorizar o seu trabalho e trazer clientes pelo WhatsApp.</p>
+          <div class="band__actions">
+            <a href="#" class="btn btn--gold js-whatsapp" data-msg="Olá! Quero conversar sobre um site para o meu negócio.">Falar no WhatsApp</a>
+            <a href="#planos" class="btn btn--outline">Ver planos</a>
+          </div>
+        </div>
+
+        <svg class="ring" id="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/></svg>
       </div>
-      <img class="hero__gem" src="icone.svg" alt="" aria-hidden="true">
+    </section>
+
+    <!-- Faixa de confiança logo abaixo do hero -->
+    <section class="trustbar">
+      <ul class="trust container">
+        <li><span class="diamond"></span>Pronto em até 15 dias</li>
+        <li><span class="diamond"></span>Design exclusivo</li>
+        <li><span class="diamond"></span>Perfeito no celular</li>
+      </ul>
     </section>
 
     <!-- ===== Portfólio ===== -->
@@ -76,7 +101,7 @@
               <span class="work__soon">Ver site</span>
             </a>
             <div class="work__body">
-              <p class="work__tag">Estética Automotiva <spam class="work_plan work__plan--gold">- Plano Premium</spam></p>
+              <p class="work__tag">Estética Automotiva <span class="work_plan work__plan--gold">- Plano Premium</span></p>
               <h3 class="work__title">Site completo de 5 páginas</h3>
               <p class="work__text">Serviços, galeria ilimitada de antes e depois, depoimentos e agendamentos online.</p>
             </div>
@@ -87,7 +112,7 @@
               <span class="work__soon">Em breve</span>
             </a>
             <div class="work__body">
-              <p class="work__tag">Clínica de Estética <spam class="work_plan work__plan--gold">-Plano Profissional</spam></p>
+              <p class="work__tag">Clínica de Estética <span class="work_plan work__plan--gold">-Plano Profissional</span></p>
               <h3 class="work__title">Landing page com 6 seções</h3>
               <p class="work__text">Procedimentos, galeria de resultados e botão direto para o WhatsApp.</p>
             </div>
@@ -98,7 +123,7 @@
               <span class="work__soon">Em breve</span>
             </a>
             <div class="work__body">
-              <p class="work__tag">Estúdio de tatuagem <spam class="work_plan work__plan--gold">- Plano Essencial</spam></p>
+              <p class="work__tag">Estúdio de tatuagem <span class="work_plan work__plan--gold">- Plano Essencial</span></p>
               <h3 class="work__title">Landing page de 1 página</h3>
               <p class="work__text">Apresentação do estúdio e dos artistas, com contato rápido pelo WhatsApp.</p>
             </div>
@@ -137,7 +162,7 @@
               <span class="plan__period" data-avulso="pagamento único" data-combo="pagamento único">pagamento único</span>
             </div>
             <a href="#" class="btn btn--outline btn--block js-whatsapp" data-msg="Olá! Tenho interesse no plano Essencial.">Escolher plano</a>
-            <p class="plan__note" data-avulso="Pague 50% para iniciar e 50% na entrega, ou parcele em até 10x no cartão (com taxa da operadora)."data-avulso data-combo="Disponível apenas como site avulso."></p>
+            <p class="plan__note" data-avulso="Pague 50% para iniciar e 50% na entrega, ou parcele em até 10x no cartão (com taxa da operadora)." data-combo="Disponível apenas como site avulso."></p>
             <ul class="plan__list">
               <li class="yes">Landing page de 1 página</li>
               <li class="yes">Adaptado para celular</li>
@@ -163,7 +188,7 @@
               <span class="plan__period" data-avulso="pagamento único" data-combo="+ Site no Ar com 1º mês grátis">pagamento único</span>
             </div>
             <a href="#" class="btn btn--outline btn--block js-whatsapp" data-msg="Olá! Tenho interesse no plano Profissional.">Escolher plano</a>
-            <p class="plan__note" data-avulso="Pague 50% para iniciar e 50% na entrega, ou parcele em até 10x no cartão (com taxa da operadora)."data-avulso data-combo="Contrato de 6 meses: 1º mês grátis e depois 5&nbsp;×&nbsp;R$&nbsp;197. Total de R$&nbsp;1.782 em 6 meses."></p>
+            <p class="plan__note" data-avulso="Pague 50% para iniciar e 50% na entrega, ou parcele em até 10x no cartão (com taxa da operadora)." data-combo="Contrato de 6 meses: 1º mês grátis e depois 5&nbsp;×&nbsp;R$&nbsp;197. Total de R$&nbsp;1.782 em 6 meses."></p>
             <ul class="plan__list">
               <li class="yes">Landing page com até 6 seções</li>
               <li class="yes">Adaptado para celular</li>
@@ -189,7 +214,7 @@
               <span class="plan__period" data-avulso="pagamento único" data-combo="+ Site no Ar com 1º mês grátis">pagamento único</span>
             </div>
             <a href="#" class="btn btn--gold btn--block js-whatsapp" data-msg="Olá! Tenho interesse no plano Premium.">Escolher plano</a>
-            <p class="plan__note" data-avulso="Pague 50% para iniciar e 50% na entrega, ou parcele em até 10x no cartão (com taxa da operadora)."data-avulso data-combo="Contrato de 6 meses: 1º mês grátis e depois 5&nbsp;×&nbsp;R$&nbsp;197. Total de R$&nbsp;1.982 em 6 meses."></data-avulso></p>
+            <p class="plan__note" data-avulso="Pague 50% para iniciar e 50% na entrega, ou parcele em até 10x no cartão (com taxa da operadora)." data-combo="Contrato de 6 meses: 1º mês grátis e depois 5&nbsp;×&nbsp;R$&nbsp;197. Total de R$&nbsp;1.982 em 6 meses."></p>
             <ul class="plan__list">
               <li class="yes"><strong>Site com até 5 páginas</strong></li>
               <li class="yes">Adaptado para celular</li>
@@ -310,7 +335,7 @@
         </span>
       </a>
       <p class="footer__copy">© <span id="year"></span> Ônix Web Studio. Todos os direitos reservados.</p>
-      <a class="footer__insta" href="https://instagram.com/onixwebstudio" target="_blank" rel=""noopener" aria-label="Instagram da Ônix Web Studio">
+      <a class="footer__insta" href="https://instagram.com/onixwebstudio" target="_blank" rel="noopener" aria-label="Instagram da Ônix Web Studio">
         <span class="footer__insta-icon">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor" stroke="none"/></svg>
         </span>
