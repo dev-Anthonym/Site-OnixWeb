@@ -146,7 +146,18 @@ ul, ol { list-style: none; }
 /* CTA */
 .cta { padding: 110px 0 340px; text-align: center; }
 .cta__inner { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.final { background: linear-gradient(180deg, rgba(11,11,11,.95) 0%, rgba(11,11,11,.35) 50%, rgba(11,11,11,.75) 100%), url("assets/hero-ending.jpg") center bottom calc(var(--desce, 0px) * -1) / cover no-repeat, var(--black); }
+/* Foto final com "holofote": clara na pedra, escura nas bordas e atrás dos textos.
+   --foto = largura da foto | --luz = centro da pedra, contado de baixo para cima
+   Camadas, da frente para trás: topo (título), base (rodapé), holofote, foto. */
+.final {
+  --foto: 993px; --sobe: 230px; --luz: calc(var(--foto) * .188 + var(--sobe));
+  background:
+    linear-gradient(180deg, var(--black) calc(100% - 780px), rgba(11,11,11,0) calc(100% - 580px)),
+    linear-gradient(0deg, var(--black) 232px, rgba(11,11,11,0) 330px),
+    radial-gradient(ellipse calc(var(--foto) * .34) calc(var(--foto) * .27) at 50% calc(100% - var(--luz)), rgba(11,11,11,0) 50%, rgba(11,11,11,.6) 100%),
+    url("assets/hero-ending.jpg") calc(50% + 15px) calc(100% - var(--sobe)) / var(--foto) auto no-repeat,
+    var(--black);
+}
 .final .footer { border-top: 1px solid rgba(212,162,76,.2); }
 .cta__title { font-family: var(--serif); font-weight: 500; font-size: clamp(1.7rem, 3.6vw, 2.6rem); max-width: 720px; line-height: 1.25; }
 .cta p { color: var(--muted); max-width: 520px; margin-bottom: 10px; }
@@ -156,8 +167,14 @@ ul, ol { list-style: none; }
 @media (min-width: 901px) {
   .final {
     --folga: max(319px, calc(29.8vw - 51px));
-    --desce: clamp(0px, calc(var(--folga) + 453px - 100vh), 170px);
-    background-size: cover, max(100%, 1240px) auto;
+    --desce: clamp(0px, calc(var(--folga) + 453px - 100vh), 30px);
+    --foto: max(100vw, 1240px); --sobe: calc(var(--desce) * -1);
+    background:
+      linear-gradient(180deg, rgba(11,11,11,.95) 0, rgba(11,11,11,.5) 260px, rgba(11,11,11,0) 440px),
+      linear-gradient(0deg, rgba(11,11,11,.82) 70px, rgba(11,11,11,0) 170px),
+      radial-gradient(ellipse calc(var(--foto) * .36) calc(var(--foto) * .27) at 48.5% calc(100% - var(--luz)), rgba(11,11,11,0) 50%, rgba(11,11,11,.68) 100%),
+      url("assets/hero-ending.jpg") center calc(100% - var(--sobe)) / var(--foto) auto no-repeat,
+      var(--black);
   }
   .cta { padding-bottom: calc(var(--folga) - var(--desce)); }
 }
