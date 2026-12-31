@@ -252,8 +252,9 @@ ul, ol { list-style: none; }
 .ring circle { transition: stroke-dashoffset .2s linear; }
 .film__stage.video-ready .ring, .film__stage.video-failed .ring { opacity: 0; }
 
-.trustbar { padding: 34px 0; background: var(--black); border-bottom: 1px solid rgba(255,255,255,.05); }
-.trustbar .trust { justify-content: center; }
+/* Presa na base do hero, por cima do mármore; o degradê escurece só atrás do texto */
+.trustbar { position: absolute; inset: auto 0 0; z-index: 2; padding: 56px 0 34px; background: linear-gradient(180deg, rgba(11,11,11,0), rgba(11,11,11,.72)); border-bottom: 1px solid rgba(255,255,255,.05); }
+.trustbar .trust { justify-content: center; color: rgba(255,255,255,.86); text-shadow: 0 1px 8px rgba(0,0,0,.9); }
 
 /* Hero estático: celular, movimento reduzido ou vídeo que falhou */
 .film.is-static { height: auto; }
@@ -262,6 +263,9 @@ ul, ol { list-style: none; }
 .film.is-static .band--3 { position: relative; left: auto; top: auto; transform: none; width: 100%; max-width: 640px; margin-inline: auto; opacity: 1; --k: 1; }
 .film.is-static .film__poster { background-position: center 100%; background-size: auto 62%; background-color: #050505; }
 .film.is-static .film__scrim { background: linear-gradient(180deg, #050505 0%, rgba(5,5,8,.4) 45%, rgba(5,5,8,0) 65%, rgba(5,5,8,.5) 100%); }
+/* No celular sobra pouco mármore abaixo da pedra: a imagem se dissolve no preto e o texto fica logo abaixo dela */
+.film.is-static { padding-bottom: 84px; }
+.film.is-static .trustbar { background: linear-gradient(0deg, var(--black) 84px, rgba(11,11,11,0)); }
 @media (max-width: 560px) {
   .film.is-static .film__poster { background-size: auto 48%; }
   .film.is-static .film__stage { padding-bottom: 46vh; }
